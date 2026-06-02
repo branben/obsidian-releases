@@ -1,5 +1,9 @@
 # OmniRoute Sync
 
+[![CI](https://github.com/branben/obsidian-omniroute-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/branben/obsidian-omniroute-sync/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Obsidian](https://img.shields.io/badge/Obsidian-%23483699.svg?style=flat&logo=obsidian&logoColor=white)](https://obsidian.md)
+
 Sync your Obsidian vault between desktop and mobile over Tailscale. No cloud services. No third-party sync. Just your devices, your network, your data.
 
 ## Features
@@ -7,8 +11,8 @@ Sync your Obsidian vault between desktop and mobile over Tailscale. No cloud ser
 - **Tailscale-based sync** — Direct device-to-device connection. No cloud intermediary.
 - **Smart filtering** — Automatically skips notes tagged `private`, `personal`, or `draft`. Only syncs your work/technical notes by default.
 - **Backlink-aware prioritization** — Notes with more `[[wikilinks]]` and inbound backlinks sync first. Your most connected notes are always up to date.
-- **End-to-end verification** — Every push is confirmed. You see `✓` when files land, `⚠` when verification fails.
-- **Conflict resolution** — When both devices edit the same note, both versions are preserved as `.conflict.md` files. Resolve from the settings panel.
+- **End-to-end verification** — Every push is confirmed. You see ✓ when files land, ⚠ when verification fails.
+- **Conflict resolution** — When both devices edit the same note, both versions are preserved. Resolve from the settings panel.
 - **Debug mode** — Per-category logging (sync, push, pull, conflicts, filter, network) with an in-plugin log viewer. Export logs for bug reports.
 
 ## Requirements
@@ -19,9 +23,10 @@ Sync your Obsidian vault between desktop and mobile over Tailscale. No cloud ser
 
 ## Install on Desktop
 
-1. Build the plugin (or download a release):
+1. Download the latest release or build from source:
    ```bash
-   cd obsidian-plugin
+   git clone https://github.com/branben/obsidian-omniroute-sync.git
+   cd obsidian-omniroute-sync
    npm install
    npm run build
    ```
@@ -87,7 +92,7 @@ Open Obsidian → Settings → OmniRoute Sync.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| Exclude tags | `private, personal, d` | Comma-separated tags to exclude from sync |
+| Exclude tags | `private, personal, draft` | Comma-separated tags to exclude from sync |
 | Minimum backlinks | `0` | Only sync notes with at least this many inbound `[[links]]`. Set to 0 to sync all. |
 | Include private notes | Off | Sync notes tagged private or with `private: true` in frontmatter |
 
@@ -145,17 +150,6 @@ When both devices edit the same note between syncs, the plugin creates a `.confl
 - **Keep remote** — Delete the conflict file and keep the desktop version
 - **Keep both** — Leave both versions in place
 
-## MCP Tools (OmniRoute Users)
-
-If you use [OmniRoute](https://github.com/diegosouzapw/OmniRoute) as your AI router, four additional MCP tools are available:
-
-- `obsidian_sync_status` — Get server state and last sync results
-- `obsidian_sync_trigger` — Trigger a sync from Claude Code / Codex / Gemini / OpenCode
-- `obsidian_sync_conflicts` — List unresolved conflicts
-- `obsidian_sync_resolve_conflict` — Resolve a conflict programmatically
-
-These tools work standalone — no OmniRoute installation required for the plugin itself.
-
 ## Troubleshooting
 
 **"Server error" in status bar**: The server failed to start. Check that port `27781` is not in use:
@@ -167,10 +161,7 @@ lsof -i :27781
 
 **Files not syncing**: Check the filter settings. Notes tagged `private`, `personal`, or `draft` are excluded by default.
 
-**Too many `.conflict.md` files**: Disable conflict file creation in Settings → Debug → Create conflict files. You can also clean up existing conflict files:
-```bash
-find <YOUR_VAULT> -name "*.conflict-*.md" -delete
-```
+**Too many `.conflict.md` files**: Disable conflict file creation in Settings → Debug → Create conflict files.
 
 ## License
 
