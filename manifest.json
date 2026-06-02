@@ -1,0 +1,10 @@
+{
+  "id": "omniroute-sync",
+  "name": "OmniRoute Sync",
+  "version": "1.4.0",
+  "minAppVersion": "1.4.0",
+  "description": "Sync your Obsidian vault between desktop and mobile over Tailscale. Features smart frontmatter filtering (skips private/personal notes), backlink-aware prioritization (connected notes sync first), end-to-end push verification, and conflict resolution. No cloud services required.",
+  "author": "branben",
+  "authorUrl": "https://github.com/branben",
+  "isDesktopOnly": false
+}

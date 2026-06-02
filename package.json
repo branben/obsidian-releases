@@ -1,0 +1,28 @@
+{
+  "name": "obsidian-omniroute-sync",
+  "version": "1.4.0",
+  "description": "Sync your Obsidian vault between desktop and mobile over Tailscale. Features smart frontmatter filtering, backlink-aware prioritization, and end-to-end push verification.",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "typecheck": "tsc -noEmit -skipLibCheck",
+    "test": "node --experimental-strip-types --test src/__tests__/obsidian-plugin-sync.test.ts",
+    "clean": "rm -rf dist/"
+  },
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "tailscale",
+    "sync"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "obsidian": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.9.0",
+    "esbuild": "^0.20.0"
+  }
+}
