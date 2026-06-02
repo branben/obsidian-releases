@@ -3136,6 +3136,13 @@
     "repo": "scambier/obsidian-omnisearch"
   },
   {
+    "id": "omniroute-sync",
+    "name": "OmniRoute Sync",
+    "author": "branben",
+    "description": "Sync your vault between desktop and mobile over Tailscale. Features smart frontmatter filtering (skips private/personal notes), backlink-aware prioritization (connected notes sync first), end-to-end push verification, and conflict resolution.",
+    "repo": "branben/obsidian-omniroute-sync"
+  },
+  {
     "id": "obsidian-calibre-plugin",
     "name": "Calibre",
     "author": "caronchen",
